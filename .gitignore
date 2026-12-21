@@ -10,3 +10,11 @@ Thumbs.db
 
 .vercel
 .env*
+
+# Vite build output
+dist/
+dist-export/
+
+# Internal meeting notes stay local: this repository is public
+docs/redesign/review-*.md
+docs/redesign/*-comments-*.md

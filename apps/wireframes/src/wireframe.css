@@ -1,0 +1,1106 @@
+/*
+ * Website redesign prototype styles.
+ *
+ * Every colour and type value comes from tokens.css, generated from tokens/tokens.json.
+ * Nothing in this file restates one. Colour roles follow Brand Guidelines v2.0.1:
+ *   2.3  Gold for calls to action, Deep Azure for headers, 20% tints for section grounds.
+ *   2.4  Text pairs only Charcoal with Serene White or Gold at small sizes; Deep Azure and
+ *        Serene White together only at large or bold sizes. Tints carry Charcoal (2.2).
+ *   4.2  Icons are Charcoal Black, Serene White or Deep Azure. Never Gold.
+ * Stage colours follow docs/colour-emotion-map.md, so they match the assessment app.
+ */
+
+:root {
+  /* Shared website foundations from Figma. */
+  --space-1: var(--ic-website-spacing-4);
+  --space-2: var(--ic-website-spacing-8);
+  --space-3: var(--ic-website-spacing-16);
+  --space-4: var(--ic-website-spacing-24);
+  --space-5: var(--ic-website-spacing-48);
+  --space-6: var(--ic-website-spacing-64);
+  --space-7: var(--ic-website-spacing-80);
+  --space-8: var(--ic-website-spacing-120);
+
+  --gap-section: var(--ic-website-spacing-gap-desktop-section);
+  --gap-content: var(--ic-website-spacing-gap-desktop-content);
+  --gap-column: var(--ic-website-spacing-gap-desktop-column);
+  --gap-heading: var(--ic-website-spacing-gap-desktop-heading);
+
+  --radius-surface: var(--ic-website-radius-surface);
+  --radius-pill: var(--ic-website-radius-pill);
+
+  --frame-width: 1200px;
+  --gutter: var(--space-5);
+
+  /* ---- Colour roles, all pointing at tokens ---- */
+  --page: var(--ic-color-background);
+  --ink: var(--ic-color-text);
+  --heading: var(--ic-color-header);
+  /* v2.0.1 defines no rule or border colour. Same proposals as apps/assessment:
+     a decorative hairline, and 3:1 for control edges (WCAG 1.4.11). */
+  --hairline: color-mix(in srgb, var(--ic-color-charcoal-black) 14%, transparent);
+  --control: color-mix(in srgb, var(--ic-color-charcoal-black) 55%, transparent);
+
+  --stage-waiting: var(--ic-color-tint-deep-azure-20);
+  --stage-impasse: var(--ic-color-tint-gold-40);
+  --stage-catalytic: var(--ic-color-tint-forest-green-20);
+  --stage-growth: var(--ic-color-tint-forest-green-60);
+  --stage-sustain: var(--ic-color-tint-deep-azure-40);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --gap-section: var(--ic-website-spacing-gap-mobile-section);
+    --gap-content: var(--ic-website-spacing-gap-mobile-content);
+    --gap-column: var(--ic-website-spacing-gap-mobile-column);
+    --gutter: var(--space-3);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--ic-font-family-brand);
+}
+
+/* ---- Type styles from shared tokens ---- */
+.t-display {
+  font-family: var(--ic-typography-title-display-font-family);
+  font-weight: var(--ic-typography-title-display-font-weight);
+  font-size: var(--ic-typography-title-display-font-size);
+  line-height: var(--ic-typography-title-display-line-height);
+  letter-spacing: var(--ic-typography-title-display-letter-spacing);
+  margin: 0;
+}
+.t-title-page {
+  font-family: var(--ic-typography-title-page-font-family);
+  font-weight: var(--ic-typography-title-page-font-weight);
+  font-size: var(--ic-typography-title-page-font-size);
+  line-height: var(--ic-typography-title-page-line-height);
+  letter-spacing: var(--ic-typography-title-page-letter-spacing);
+  margin: 0;
+}
+.t-subtitle {
+  font-family: var(--ic-typography-subtitle-font-family);
+  font-weight: var(--ic-typography-subtitle-font-weight);
+  font-size: var(--ic-typography-subtitle-font-size);
+  line-height: var(--ic-typography-subtitle-line-height);
+  letter-spacing: var(--ic-typography-subtitle-letter-spacing);
+  margin: 0;
+}
+.t-subheadline {
+  font-family: var(--ic-typography-subheadline-font-family);
+  font-weight: var(--ic-typography-subheadline-font-weight);
+  font-size: var(--ic-typography-subheadline-font-size);
+  line-height: var(--ic-typography-subheadline-line-height);
+  letter-spacing: var(--ic-typography-subheadline-letter-spacing);
+  margin: 0;
+}
+.t-p1 {
+  font-family: var(--ic-typography-paragraph-1-font-family);
+  font-weight: var(--ic-typography-paragraph-1-font-weight);
+  font-size: var(--ic-typography-paragraph-1-font-size);
+  line-height: var(--ic-typography-paragraph-1-line-height);
+  letter-spacing: var(--ic-typography-paragraph-1-letter-spacing);
+  margin: 0;
+}
+.t-p1-bold {
+  font-family: var(--ic-typography-paragraph-1-bold-font-family);
+  font-weight: var(--ic-typography-paragraph-1-bold-font-weight);
+  font-size: var(--ic-typography-paragraph-1-bold-font-size);
+  line-height: var(--ic-typography-paragraph-1-bold-line-height);
+  margin: 0;
+}
+.t-small {
+  font-family: var(--ic-typography-paragraph-small-font-family);
+  font-weight: var(--ic-typography-paragraph-small-font-weight);
+  font-size: var(--ic-typography-paragraph-small-font-size);
+  line-height: var(--ic-typography-paragraph-small-line-height);
+  margin: 0;
+}
+.t-small-bold {
+  font-family: var(--ic-typography-paragraph-small-bold-font-family);
+  font-weight: var(--ic-typography-paragraph-small-bold-font-weight);
+  font-size: var(--ic-typography-paragraph-small-bold-font-size);
+  line-height: var(--ic-typography-paragraph-small-bold-line-height);
+  margin: 0;
+}
+.t-button {
+  font-family: var(--ic-typography-button-text-font-family);
+  font-weight: var(--ic-typography-button-text-font-weight);
+  font-size: var(--ic-typography-button-text-font-size);
+  line-height: var(--ic-typography-button-text-line-height);
+}
+.t-tag {
+  font-family: var(--ic-typography-tag-font-family);
+  font-weight: var(--ic-typography-tag-font-weight);
+  font-size: var(--ic-typography-tag-font-size);
+  line-height: var(--ic-typography-tag-line-height);
+}
+.t-label {
+  font-family: var(--ic-typography-label-font-family);
+  font-weight: var(--ic-typography-label-font-weight);
+  font-size: var(--ic-typography-label-font-size);
+  line-height: var(--ic-typography-label-line-height);
+}
+
+/* ---- Layout ---- */
+.frame {
+  width: 100%;
+  max-width: var(--frame-width);
+  margin: 0 auto;
+  background: var(--page);
+  position: relative;
+  overflow: hidden;
+}
+.container {
+  padding: 0 var(--gutter);
+}
+.section {
+  padding: var(--gap-section) var(--gutter) 0;
+  position: relative;
+}
+.section:last-of-type {
+  padding-bottom: var(--gap-section);
+}
+
+/* Section grounds */
+.toned {
+  margin-top: var(--gap-section);
+  padding-block: var(--gap-section);
+}
+main > .toned:first-child,
+.toned + .toned {
+  margin-top: 0;
+}
+main > .toned:first-child {
+  padding-block: var(--gap-content);
+}
+.tone-gold {
+  background: var(--ic-color-tint-gold-20);
+}
+.tone-azure {
+  background: var(--ic-color-tint-deep-azure-20);
+}
+.tone-green {
+  background: var(--ic-color-tint-forest-green-20);
+}
+.tone-gold-solid {
+  background: var(--ic-color-gold);
+}
+.tone-azure-solid {
+  background: var(--ic-color-deep-azure);
+}
+
+/* Deep Azure headings on the page ground; Charcoal on every tint. Both are large sizes. */
+h1,
+h2 {
+  color: var(--heading);
+}
+.toned h1,
+.toned h2,
+.card h2,
+.card h3 {
+  color: var(--ink);
+}
+.tone-azure-solid h2 {
+  color: var(--ic-color-serene-white);
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-heading);
+}
+.stack-lg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-column);
+}
+.row {
+  display: flex;
+  gap: var(--gap-column);
+  flex-wrap: wrap;
+  align-items: center;
+}
+.grid {
+  display: grid;
+  gap: var(--gap-column);
+}
+.grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--gap-content);
+  align-items: center;
+}
+.sidebar-layout {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  gap: var(--gap-content);
+  align-items: start;
+}
+@media (max-width: 720px) {
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .split,
+  .sidebar-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .t-display,
+  .t-title-page {
+    font-size: var(--ic-typography-subtitle-font-size);
+  }
+}
+
+/* ---- Primitives ---- */
+.icon {
+  display: block;
+  flex: none;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-surface);
+}
+
+/* Something belongs here and hasn't been supplied. Dashed, so it never reads as finished. */
+.box {
+  background: var(--ic-color-tint-deep-azure-20);
+  border: 1.5px dashed var(--control);
+  border-radius: var(--radius-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-3);
+  color: var(--ink);
+}
+
+.card {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-surface);
+  padding: var(--space-4);
+  background: var(--page);
+  color: var(--ink);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-heading);
+}
+/* Pins a card's link to the bottom, so links line up across a row. */
+.card > .push {
+  margin-top: auto;
+}
+.card-gold,
+.card-azure,
+.card-green {
+  border-color: transparent;
+}
+.card-gold {
+  background: var(--ic-color-tint-gold-20);
+}
+.card-azure {
+  background: var(--ic-color-tint-deep-azure-20);
+}
+.card-green {
+  background: var(--ic-color-tint-forest-green-20);
+}
+/* Accent edge, as on the assessment intro's three cards. A bar, not a border colour: Figma
+   allows one stroke colour per shape, so a coloured top border turns gray on import. */
+.edge-gold,
+.edge-azure,
+.edge-green {
+  position: relative;
+  overflow: hidden;
+}
+.edge-gold::before,
+.edge-azure::before,
+.edge-green::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+.edge-gold::before {
+  background: var(--ic-color-gold);
+}
+.edge-azure::before {
+  background: var(--ic-color-deep-azure);
+}
+.edge-green::before {
+  background: var(--ic-color-forest-green);
+}
+.card-media {
+  padding: 0;
+  overflow: hidden;
+  gap: 0;
+}
+.card-media .photo,
+.card-media .box {
+  border-radius: 0;
+}
+.card-media .box {
+  border-width: 0 0 1.5px;
+}
+.card-media > div:not(.box) {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-heading);
+  flex: 1;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-2);
+  padding: 10px var(--space-4);
+  min-height: 48px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--control);
+  background: transparent;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.row > .btn {
+  align-self: center;
+}
+.btn:hover {
+  background: var(--ic-color-charcoal-black);
+  border-color: var(--ic-color-charcoal-black);
+  color: var(--ic-color-serene-white);
+}
+.btn-primary {
+  background: var(--ic-color-action);
+  border-color: var(--ic-color-action);
+}
+.btn-primary:hover {
+  color: var(--ic-color-gold);
+}
+.btn-dark {
+  background: var(--ic-color-charcoal-black);
+  border-color: var(--ic-color-charcoal-black);
+  color: var(--ic-color-gold);
+}
+.btn-dark:hover {
+  background: var(--ic-color-serene-white);
+  border-color: var(--ic-color-serene-white);
+  color: var(--ink);
+}
+/* Text links are Charcoal with a Deep Azure arrow: v2.0.1 allows Deep Azure text only at
+   14pt bold or larger, and rules out underlining. The arrow is what says "link". */
+.btn-text {
+  border: 0;
+  padding: 0;
+  min-height: 24px;
+}
+.btn-text .icon {
+  color: var(--ic-color-deep-azure);
+}
+.btn-text:hover {
+  background: transparent;
+  color: var(--ink);
+}
+.btn-text:hover .icon {
+  transform: translateX(4px);
+}
+:focus-visible {
+  outline: 3px solid var(--ic-color-charcoal-black);
+  outline-offset: 3px;
+}
+
+.tag {
+  display: inline-block;
+  align-self: flex-start;
+  padding: var(--space-1) 12px;
+  border-radius: var(--radius-pill);
+  background: var(--ic-color-tint-deep-azure-20);
+  color: var(--ink);
+}
+.toned .tag,
+.card-gold .tag,
+.card-azure .tag,
+.card-green .tag {
+  background: var(--page);
+}
+.toned .card:not(.card-gold, .card-azure, .card-green) .tag {
+  background: var(--ic-color-tint-deep-azure-20);
+}
+
+.input {
+  border: 1.5px solid var(--control);
+  border-radius: var(--radius-surface);
+  padding: 12px var(--space-3);
+  color: var(--ink);
+  background: var(--page);
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lines > i {
+  display: block;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--hairline);
+}
+
+.closing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--gap-content);
+  flex-wrap: wrap;
+}
+.closing .btn {
+  align-self: center;
+}
+
+/* ---- Review notes: section labels, decision notes and the fold line. Off by default ---- */
+.annotation {
+  display: none;
+}
+[data-notes='on'] .annotation {
+  display: block;
+}
+.note {
+  margin-top: var(--space-3);
+  border: 1.5px dashed var(--control);
+  border-radius: var(--radius-surface);
+  padding: var(--space-2) 12px;
+  color: var(--ink);
+  background: var(--page);
+}
+.section-label {
+  margin-bottom: var(--space-3);
+}
+.notes-toggle {
+  position: fixed;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 10;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--ic-color-charcoal-black);
+  background: var(--page);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* ---- Header / footer ---- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--gutter);
+  border-bottom: 1px solid var(--hairline);
+}
+.logo {
+  display: block;
+  width: 160px;
+  height: auto;
+  /* The supplied file has clear space built in; this lines the mark up with the page edge. */
+  margin-left: -18px;
+}
+.nav {
+  display: flex;
+  gap: var(--space-5);
+  align-items: center;
+  margin-left: auto;
+  padding-right: var(--space-4);
+}
+.nav a {
+  color: var(--ink);
+  text-decoration: none;
+  padding-block: var(--space-1);
+  border-bottom: 3px solid transparent;
+}
+/* A bar, not an underline: v2.0.1 rules out underlining for emphasis. */
+.nav a[aria-current='page'] {
+  border-bottom-color: var(--ic-color-deep-azure);
+}
+.header .btn {
+  align-self: center;
+}
+.menu-btn {
+  display: none;
+}
+@media (max-width: 900px) {
+  .nav {
+    display: none;
+  }
+  .menu-btn {
+    display: inline-flex;
+  }
+}
+@media (max-width: 720px) {
+  .logo {
+    width: 108px;
+  }
+  .header .btn {
+    padding-inline: var(--space-3);
+  }
+}
+
+.footer {
+  margin-top: 0;
+  background: var(--ic-color-charcoal-black);
+  color: var(--ic-color-serene-white);
+  padding: var(--space-6) var(--gutter);
+  display: grid;
+  grid-template-columns: 1.5fr repeat(4, 1fr);
+  gap: var(--space-5);
+}
+.footer a {
+  color: inherit;
+  text-decoration: none;
+  display: block;
+  margin-top: 12px;
+}
+.footer a:hover {
+  color: var(--ic-color-gold);
+}
+.footer .input {
+  color: var(--ink);
+}
+@media (max-width: 720px) {
+  .footer {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  color: var(--ink);
+}
+
+.step-num {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  background: var(--ic-color-charcoal-black);
+  color: var(--ic-color-serene-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+/* ---- Home ---- */
+.quotes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-column);
+}
+.quote {
+  justify-content: space-between;
+  border: 0;
+  padding: var(--space-5) var(--space-4) var(--space-4);
+}
+.quote-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--ic-color-serene-white);
+}
+.round {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--ic-color-serene-white);
+  background: transparent;
+  color: var(--ic-color-serene-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+}
+.round:hover {
+  background: var(--ic-color-serene-white);
+  color: var(--ic-color-deep-azure);
+}
+.tone-azure-solid :focus-visible {
+  outline-color: var(--ic-color-serene-white);
+}
+/* Example map, on its own tile. Land and water are Deep Azure tints; dots are Gold with
+   Charcoal numbers, and the chosen one turns Serene White with a ring. */
+.on-azure {
+  color: var(--ic-color-serene-white);
+}
+.map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--space-5);
+  align-items: center;
+}
+.map {
+  position: relative;
+  color: var(--ic-color-tint-deep-azure-20);
+  background: var(--ic-color-tint-deep-azure-60);
+  border-radius: var(--radius-surface);
+  overflow: hidden;
+}
+.map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.map svg path {
+  stroke: var(--ic-color-tint-deep-azure-60);
+  stroke-width: 1.5;
+}
+.map-dot {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--ic-color-charcoal-black);
+  background: var(--ic-color-gold);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.map-dot-on {
+  background: var(--ic-color-serene-white);
+  border: 4px solid var(--ic-color-charcoal-black);
+  z-index: 1;
+}
+.example {
+  border-radius: var(--radius-surface);
+  background: var(--ic-color-tint-deep-azure-20);
+  color: var(--ink);
+}
+.example-on {
+  background: var(--page);
+}
+.example > p {
+  padding: 0 var(--space-3) var(--space-3) 64px;
+}
+.example-head {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  cursor: pointer;
+}
+.example-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ic-color-gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.logos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap-column);
+  align-items: center;
+}
+.logos img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tag-external {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  background: var(--ic-color-tint-gold-40);
+}
+.skills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px var(--space-5);
+}
+.skills li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ---- Guide reader ---- */
+.chapter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.chapter-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--control);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.chapter-on .chapter-mark {
+  background: var(--ic-color-charcoal-black);
+  border-color: var(--ic-color-charcoal-black);
+  color: var(--ic-color-serene-white);
+}
+.progress {
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--ic-color-tint-forest-green-20);
+  overflow: hidden;
+}
+.progress > i {
+  display: block;
+  height: 100%;
+  background: var(--ic-color-forest-green);
+}
+
+/* ---- Assessments: one after the other, joined by a line ---- */
+.sequence {
+  display: flex;
+  flex-direction: column;
+}
+.sequence-join {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-left: var(--space-5);
+}
+.sequence-join::before {
+  content: '';
+  width: 3px;
+  height: var(--space-6);
+  background: var(--ic-color-charcoal-black);
+}
+.sequence .card {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--space-5);
+  align-items: center;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+}
+.facts > div {
+  display: flex;
+  gap: var(--space-2);
+}
+.facts dd {
+  margin: 0;
+}
+
+/* Highlight behind a word, as on the assessment intro. Charcoal on Gold is 8.88:1. */
+.gold-word {
+  background: var(--ic-color-gold);
+  padding: 0 0.08em;
+}
+
+/* ---- The five stages. Colour marks each stage; it never ranks them ---- */
+.stages {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.stage-dot {
+  display: flex;
+  align-items: center;
+}
+.stage-dot::before,
+.stage-dot::after {
+  content: '';
+  flex: 1;
+  height: 3px;
+  background: var(--ic-color-charcoal-black);
+}
+.stage:first-child .stage-dot::before,
+.stage:last-child .stage-dot::after {
+  background: transparent;
+}
+.stage-dot > i {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid var(--ic-color-charcoal-black);
+}
+.stage-body {
+  margin: 0 var(--space-1);
+  padding: var(--space-3);
+  border-radius: var(--radius-surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1;
+  text-align: center;
+}
+.s-waiting {
+  background: var(--stage-waiting);
+}
+.s-impasse {
+  background: var(--stage-impasse);
+}
+.s-catalytic {
+  background: var(--stage-catalytic);
+}
+.s-growth {
+  background: var(--stage-growth);
+}
+.s-sustain {
+  background: var(--stage-sustain);
+}
+
+/* Stage filter on Education. The chosen stage gets a Charcoal ring and a tick, not a new
+   colour, since the colour already says which stage it is. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  color: var(--ink);
+}
+.chip-all {
+  border-color: var(--control);
+}
+.chip-on {
+  border-color: var(--ic-color-charcoal-black);
+}
+
+table.compare a {
+  color: var(--ink);
+}
+table.compare {
+  width: 100%;
+  border-collapse: collapse;
+}
+table.compare th,
+table.compare td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--hairline);
+}
+
+@media (max-width: 720px) {
+  .quotes,
+  .skills,
+  .map-layout,
+  .sequence .card,
+  .stages {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .logos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .map-dot {
+    width: 24px;
+    height: 24px;
+    margin: -12px 0 0 -12px;
+  }
+  .stage-dot {
+    display: none;
+  }
+  .btn {
+    white-space: normal;
+  }
+}
+
+/* ---- Information architecture diagram ---- */
+.ia .section {
+  max-width: none;
+}
+.ia-node {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-surface);
+  padding: 10px 12px;
+  background: var(--page);
+}
+.ia-l0 {
+  background: var(--ic-color-gold);
+  min-width: 200px;
+  align-items: center;
+}
+.ia-l1 {
+  background: var(--ic-color-tint-deep-azure-20);
+  width: 100%;
+}
+.ia-l2,
+.ia-l3 {
+  border-width: 1px;
+}
+.ia-tbd {
+  border-style: dashed;
+  color: var(--ink);
+}
+.ia-global {
+  background: var(--ic-color-gold);
+}
+.ia-legend {
+  padding: 4px 10px;
+}
+.ia-tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ia-root {
+  position: relative;
+  padding-bottom: var(--space-4);
+}
+.ia-root::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: var(--space-4);
+  border-left: 1.5px solid var(--ink);
+}
+.ia-l1-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  width: 100%;
+  border-top: 1.5px solid var(--ink);
+  padding-top: var(--space-4);
+  position: relative;
+}
+.ia-col {
+  position: relative;
+}
+.ia-col::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(-1 * var(--space-4));
+  height: var(--space-4);
+  border-left: 1.5px solid var(--ink);
+}
+.ia-children {
+  margin-left: var(--space-3);
+  padding-left: var(--space-3);
+  border-left: 1px solid var(--control);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+}
+.ia-child {
+  position: relative;
+}
+.ia-child::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--space-3));
+  top: 20px;
+  width: var(--space-3);
+  border-top: 1px solid var(--control);
+}
+.ia-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+.ia-flow-step {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.ia-arrow {
+  color: var(--ink);
+}
+@media (max-width: 900px) {
+  .ia-l1-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Hero: wider text column so the headline doesn't stack word by word. */
+.split-hero {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+@media (max-width: 720px) {
+  .split-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Fold marker, 800px from the top of the page frame. A review note. */
+.fold {
+  position: absolute;
+  top: calc(800px - 81px);
+  left: 0;
+  right: 0;
+  border-top: 1.5px dashed var(--ic-color-charcoal-black);
+  pointer-events: none;
+}
+.fold > span {
+  position: absolute;
+  right: var(--gutter);
+  top: -10px;
+  background: var(--page);
+  padding: 0 var(--space-2);
+}
