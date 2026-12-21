@@ -7,6 +7,12 @@
       "runtimeArgs": ["--prefix", "apps/assessment", "run", "dev"],
       "port": 3000,
       "autoPort": true
+    },
+    {
+      "name": "wireframes",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "apps/wireframes", "run", "dev"],
+      "port": 5174
     }
   ]
 }

@@ -1,0 +1,140 @@
+/*
+ * GENERATED FILE - DO NOT EDIT.
+ *
+ * Produced by scripts/build-tokens.mjs from tokens/tokens.json, which is the single
+ * source of truth for shared brand and website values. Editing this file by hand reintroduces the
+ * drift the generator exists to prevent.
+ *
+ * Regenerate with: npm run build:tokens
+ *
+ * Website spacing, radii, and shadows are under the website namespace.
+ */
+
+:root {
+  --ic-color-gold: #FFB827;
+  --ic-color-deep-azure: #0656BF;
+  --ic-color-serene-white: #F5F7F2;
+  --ic-color-charcoal-black: #242525;
+  --ic-color-forest-green: #527302;
+  --ic-color-fresh-green: #C6FDC2;
+  --ic-color-bold-red: #C73124;
+  --ic-color-action: var(--ic-color-gold);
+  --ic-color-link: var(--ic-color-deep-azure);
+  --ic-color-header: var(--ic-color-deep-azure);
+  --ic-color-text: var(--ic-color-charcoal-black);
+  --ic-color-background: var(--ic-color-serene-white);
+  --ic-color-danger: var(--ic-color-bold-red);
+  --ic-color-tint-deep-azure-20: #C9DAF1;
+  --ic-color-tint-deep-azure-40: #95B6DD;
+  --ic-color-tint-deep-azure-60: #6697D4;
+  --ic-color-tint-deep-azure-80: #3677CA;
+  --ic-color-tint-deep-azure-100: var(--ic-color-deep-azure);
+  --ic-color-tint-gold-20: #F7EAC9;
+  --ic-color-tint-gold-40: #F9DEA1;
+  --ic-color-tint-gold-60: #FBD178;
+  --ic-color-tint-gold-80: #FDC550;
+  --ic-color-tint-gold-100: var(--ic-color-gold);
+  --ic-color-tint-forest-green-20: #D6DEC5;
+  --ic-color-tint-forest-green-40: #B4C292;
+  --ic-color-tint-forest-green-60: #93A862;
+  --ic-color-tint-forest-green-80: #738E33;
+  --ic-color-tint-forest-green-100: var(--ic-color-forest-green);
+  --ic-color-tint-bold-red-20: #ECCFC8;
+  --ic-color-tint-bold-red-40: #E3A89F;
+  --ic-color-tint-bold-red-60: #D98077;
+  --ic-color-tint-bold-red-80: #D0594E;
+  --ic-color-tint-bold-red-100: var(--ic-color-bold-red);
+  --ic-font-family-brand: Poppins, sans-serif;
+  --ic-font-family-inter: Inter, sans-serif;
+  --ic-font-family-system: Roboto, sans-serif;
+  --ic-font-weight-regular: 400;
+  --ic-font-weight-medium: 500;
+  --ic-font-weight-semibold: 600;
+  --ic-font-weight-bold: 700;
+  --ic-font-weight-black: 900;
+  --ic-typography-title-display-font-family: var(--ic-font-family-brand);
+  --ic-typography-title-display-font-weight: var(--ic-font-weight-semibold);
+  --ic-typography-title-display-font-size: 72px;
+  --ic-typography-title-display-line-height: 120%;
+  --ic-typography-title-display-letter-spacing: -0.03em;
+  --ic-typography-title-page-font-family: var(--ic-font-family-brand);
+  --ic-typography-title-page-font-weight: var(--ic-font-weight-bold);
+  --ic-typography-title-page-font-size: 48px;
+  --ic-typography-title-page-line-height: 120%;
+  --ic-typography-title-page-letter-spacing: -0.02em;
+  --ic-typography-subtitle-font-family: var(--ic-font-family-brand);
+  --ic-typography-subtitle-font-weight: var(--ic-font-weight-semibold);
+  --ic-typography-subtitle-font-size: 32px;
+  --ic-typography-subtitle-line-height: 120%;
+  --ic-typography-subtitle-letter-spacing: 0;
+  --ic-typography-headline-font-family: var(--ic-font-family-brand);
+  --ic-typography-headline-font-weight: var(--ic-font-weight-regular);
+  --ic-typography-headline-font-size: 20px;
+  --ic-typography-headline-line-height: 24px;
+  --ic-typography-headline-letter-spacing: -0.02em;
+  --ic-typography-subheadline-font-family: var(--ic-font-family-brand);
+  --ic-typography-subheadline-font-weight: var(--ic-font-weight-semibold);
+  --ic-typography-subheadline-font-size: 20px;
+  --ic-typography-subheadline-line-height: 120%;
+  --ic-typography-subheadline-letter-spacing: 0;
+  --ic-typography-paragraph-1-font-family: var(--ic-font-family-brand);
+  --ic-typography-paragraph-1-font-weight: var(--ic-font-weight-regular);
+  --ic-typography-paragraph-1-font-size: 16px;
+  --ic-typography-paragraph-1-line-height: 140%;
+  --ic-typography-paragraph-1-letter-spacing: 0;
+  --ic-typography-paragraph-1-bold-font-family: var(--ic-font-family-brand);
+  --ic-typography-paragraph-1-bold-font-weight: var(--ic-font-weight-semibold);
+  --ic-typography-paragraph-1-bold-font-size: 16px;
+  --ic-typography-paragraph-1-bold-line-height: normal;
+  --ic-typography-paragraph-1-bold-letter-spacing: 0;
+  --ic-typography-paragraph-small-font-family: var(--ic-font-family-brand);
+  --ic-typography-paragraph-small-font-weight: var(--ic-font-weight-regular);
+  --ic-typography-paragraph-small-font-size: 14px;
+  --ic-typography-paragraph-small-line-height: 140%;
+  --ic-typography-paragraph-small-letter-spacing: 0;
+  --ic-typography-paragraph-small-bold-font-family: var(--ic-font-family-inter);
+  --ic-typography-paragraph-small-bold-font-weight: var(--ic-font-weight-semibold);
+  --ic-typography-paragraph-small-bold-font-size: 14px;
+  --ic-typography-paragraph-small-bold-line-height: 140%;
+  --ic-typography-paragraph-small-bold-letter-spacing: 0;
+  --ic-typography-button-text-font-family: var(--ic-font-family-brand);
+  --ic-typography-button-text-font-weight: var(--ic-font-weight-medium);
+  --ic-typography-button-text-font-size: 16px;
+  --ic-typography-button-text-line-height: 150%;
+  --ic-typography-button-text-letter-spacing: 0;
+  --ic-typography-tag-font-family: var(--ic-font-family-brand);
+  --ic-typography-tag-font-weight: var(--ic-font-weight-medium);
+  --ic-typography-tag-font-size: 14px;
+  --ic-typography-tag-line-height: normal;
+  --ic-typography-tag-letter-spacing: 0;
+  --ic-typography-label-font-family: var(--ic-font-family-brand);
+  --ic-typography-label-font-weight: var(--ic-font-weight-bold);
+  --ic-typography-label-font-size: 11px;
+  --ic-typography-label-line-height: normal;
+  --ic-typography-label-letter-spacing: 0;
+  --ic-website-spacing-4: 4px;
+  --ic-website-spacing-8: 8px;
+  --ic-website-spacing-16: 16px;
+  --ic-website-spacing-24: 24px;
+  --ic-website-spacing-48: 48px;
+  --ic-website-spacing-64: 64px;
+  --ic-website-spacing-80: 80px;
+  --ic-website-spacing-120: 120px;
+  --ic-website-spacing-mobile-20: 20px;
+  --ic-website-spacing-mobile-32: 32px;
+  --ic-website-spacing-mobile-40: 40px;
+  --ic-website-spacing-gap-desktop-section: var(--ic-website-spacing-80);
+  --ic-website-spacing-gap-desktop-content: var(--ic-website-spacing-64);
+  --ic-website-spacing-gap-desktop-button: var(--ic-website-spacing-24);
+  --ic-website-spacing-gap-desktop-column: var(--ic-website-spacing-24);
+  --ic-website-spacing-gap-desktop-heading: var(--ic-website-spacing-16);
+  --ic-website-spacing-gap-mobile-section: var(--ic-website-spacing-mobile-40);
+  --ic-website-spacing-gap-mobile-content: var(--ic-website-spacing-mobile-32);
+  --ic-website-spacing-gap-mobile-button: var(--ic-website-spacing-mobile-20);
+  --ic-website-spacing-gap-mobile-column: var(--ic-website-spacing-16);
+  --ic-website-spacing-gap-mobile-heading: var(--ic-website-spacing-16);
+  --ic-website-radius-surface: 8px;
+  --ic-website-radius-pill: 360px;
+  --ic-website-shadow-ds2: 0px 4px 24px 0px #2425251F;
+  --ic-website-shadow-ds3: 0px 4px 24px 0px #2425253D;
+}

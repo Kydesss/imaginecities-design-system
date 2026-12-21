@@ -16,8 +16,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const APP = path.join(ROOT, 'apps', 'assessment');
-const GENERATED = path.join(APP, 'app', 'tokens.css');
+const APPS = [path.join(ROOT, 'apps', 'assessment'), path.join(ROOT, 'apps', 'wireframes')];
+const GENERATED = new Set([
+  path.join(ROOT, 'apps', 'assessment', 'app', 'tokens.css'),
+  path.join(ROOT, 'apps', 'wireframes', 'src', 'tokens.css'),
+]);
 
 const brandHexes = new Set();
 (function collect(node) {
@@ -34,14 +37,15 @@ const brandHexes = new Set();
 })(JSON.parse(fs.readFileSync(path.join(ROOT, 'tokens', 'tokens.json'), 'utf8')));
 
 const files = [];
-(function walk(dir) {
+function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === 'node_modules' || entry.name === '.next') continue;
+    if (['node_modules', '.next', 'dist'].includes(entry.name)) continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) walk(full);
-    else if (/\.(css|tsx|ts)$/.test(entry.name) && full !== GENERATED) files.push(full);
+    else if (/\.(css|tsx|ts)$/.test(entry.name) && !GENERATED.has(full)) files.push(full);
   }
-})(APP);
+}
+for (const app of APPS) if (fs.existsSync(app)) walk(app);
 
 const problems = [];
 for (const file of files) {

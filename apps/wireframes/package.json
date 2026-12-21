@@ -1,0 +1,25 @@
+{
+  "name": "wireframes",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Low-fidelity wireframes for the Imagine Cities website redesign. Gray boxes and placeholder copy only; not visual design.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "export": "node scripts/export-html.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.2.1",
+    "typescript": "^5",
+    "vite": "^8.3.6"
+  }
+}
